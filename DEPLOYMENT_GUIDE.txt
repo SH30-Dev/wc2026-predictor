@@ -1,0 +1,221 @@
+# FIFA WC2026 Predictor – Deployment Guide
+# Free hosting on Vercel + Supabase (real-time database)
+# Total time: ~20 minutes
+
+═══════════════════════════════════════════════════
+STEP 1 — Create your free Supabase database
+═══════════════════════════════════════════════════
+
+1. Go to https://supabase.com and click "Start for free"
+2. Sign up with GitHub or email
+3. Click "New project"
+   - Name: wc2026-predictor
+   - Database password: choose a strong password (save it)
+   - Region: pick closest to you (e.g. West EU)
+   - Click "Create new project" (takes ~2 min to spin up)
+
+4. Once ready, go to the SQL Editor (left sidebar, looks like ">_")
+5. Click "New query"
+6. Open the file "supabase_schema.sql" from this project folder
+7. Paste the entire contents into the SQL editor
+8. Click "Run" (green button)
+   ✅ You should see "Success. No rows returned"
+
+9. Get your API keys:
+   - Go to Settings (gear icon) → API
+   - Copy "Project URL" → this is YOUR_SUPABASE_URL
+   - Copy "anon public" key under "Project API keys" → this is YOUR_SUPABASE_ANON_KEY
+   - Keep this tab open, you'll need these in Step 3
+
+
+═══════════════════════════════════════════════════
+STEP 2 — Download and prepare the code
+═══════════════════════════════════════════════════
+
+Option A (easiest): Download the ZIP from Claude
+  - The file "wc2026-app" folder contains everything you need
+
+Option B: Copy manually
+  - Create a folder called "wc2026-app"
+  - Inside it, create "public/" and "src/" folders
+  - Copy the three files as shown in the project structure
+
+Project structure:
+  wc2026-app/
+  ├── package.json
+  ├── supabase_schema.sql   (already done in Step 1)
+  ├── public/
+  │   └── index.html
+  └── src/
+      └── index.js
+
+
+═══════════════════════════════════════════════════
+STEP 3 — Add your Supabase keys to the code
+═══════════════════════════════════════════════════
+
+1. Open "src/index.js" in any text editor (Notepad, VS Code, etc.)
+2. Find lines 2-3 at the very top:
+     const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+     const SUPABASE_KEY = 'YOUR_SUPABASE_ANON_KEY';
+3. Replace with your actual values from Step 1, e.g.:
+     const SUPABASE_URL = 'https://abcxyz.supabase.co';
+     const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...';
+4. Optionally change the admin password on line 5:
+     const ADMIN_PASSWORD = 'WC2026admin';  ← change this!
+5. Save the file
+
+
+═══════════════════════════════════════════════════
+STEP 4 — Deploy to Vercel (free hosting)
+═══════════════════════════════════════════════════
+
+You have two options:
+
+── Option A: Deploy via GitHub (recommended, enables easy updates) ──
+
+1. Go to https://github.com and create a free account if you don't have one
+2. Click "New repository" → name it "wc2026-predictor" → Public → Create
+3. Upload your wc2026-app folder:
+   - On the repository page, click "uploading an existing file"
+   - Drag and drop your entire wc2026-app folder contents
+   - Click "Commit changes"
+4. Go to https://vercel.com → "Sign up" → continue with GitHub
+5. Click "Add New Project"
+6. Import your "wc2026-predictor" repository
+7. Vercel auto-detects it's a React app — no config needed
+8. Click "Deploy"
+9. In ~60 seconds you get a URL like: https://wc2026-predictor.vercel.app
+   ✅ This is the link you share with colleagues!
+
+── Option B: Deploy via Vercel CLI (no GitHub needed) ──
+
+1. Install Node.js from https://nodejs.org (LTS version)
+2. Open Terminal (Mac/Linux) or Command Prompt (Windows)
+3. Run these commands one by one:
+     npm install -g vercel
+     cd path/to/wc2026-app
+     npm install
+     vercel
+4. Follow the prompts:
+   - Set up and deploy: Y
+   - Which scope: your account
+   - Link to existing project: N
+   - Project name: wc2026-predictor
+   - Directory: ./  (just press Enter)
+5. You'll get a URL like: https://wc2026-predictor.vercel.app
+
+
+═══════════════════════════════════════════════════
+STEP 5 — Test it locally first (optional but recommended)
+═══════════════════════════════════════════════════
+
+1. Install Node.js from https://nodejs.org if not already installed
+2. Open Terminal / Command Prompt
+3. Navigate to your project folder:
+     cd path/to/wc2026-app
+4. Install dependencies:
+     npm install
+5. Start the local dev server:
+     npm start
+6. Your browser opens automatically at http://localhost:3000
+7. Test everything:
+   a. Submit a prediction as a participant
+   b. Click "Admin" → password "WC2026admin" (or your custom one)
+   c. Enter a match score under "Group matches" → click Save
+   d. Check the Leaderboard updates
+   e. Check Standings shows the correct group table
+8. Once happy, deploy with Vercel (Step 4)
+
+
+═══════════════════════════════════════════════════
+STEP 6 — Share with colleagues
+═══════════════════════════════════════════════════
+
+Send this message to your team:
+─────────────────────────────────────
+🏆 FIFA World Cup 2026 Predictor is LIVE!
+
+Enter your predictions here:
+https://wc2026-predictor.vercel.app
+
+Fill in:
+• All 72 group stage match scores
+• Your knockout stage picks (R32 through Final)
+• 4 bonus questions
+
+The leaderboard updates in real time as matches are played.
+
+Deadline for predictions: June 11, 2026 (kick-off of first match)
+─────────────────────────────────────
+
+Admin panel: https://wc2026-predictor.vercel.app → click "Admin"
+Password: [your admin password]
+
+
+═══════════════════════════════════════════════════
+HOW TO USE DURING THE TOURNAMENT
+═══════════════════════════════════════════════════
+
+After each match:
+1. Go to your URL → click Admin → enter password
+2. Click "Group matches" tab
+3. Find the match, enter the actual score, click Save
+4. The leaderboard updates instantly for everyone
+
+After group stage ends:
+1. Admin → "Knockout matches" tab
+2. Select the actual winner of each match from the dropdown
+3. Later knockout rounds auto-populate as you enter results
+
+Bonus outcomes (enter once known):
+1. Admin → "Bonus outcomes" tab
+2. Enter top scorer name + total goals, first red card country, etc.
+3. Click Save — bonus points added to all predictions automatically
+
+
+═══════════════════════════════════════════════════
+SCORING SUMMARY
+═══════════════════════════════════════════════════
+
+Group stage:
+  Correct result (W/D/L):  3 pts
+  Exact score:            +2 pts extra (on top of the 3)
+
+Knockout stage (per correct team reaching that round):
+  Round of 32:   1 pt
+  Round of 16:   2 pts
+  Quarter-final: 3 pts
+  Semi-final:    4 pts
+  Final:         4 pts
+  Correct winner: 5 pts extra
+
+Bonus:
+  Top scorer (per goal):    1 pt per goal
+  First red card country:   5 pts
+  First penalty country:    5 pts
+  First Belgian header:     5 pts
+
+
+═══════════════════════════════════════════════════
+TROUBLESHOOTING
+═══════════════════════════════════════════════════
+
+"Cannot find module @supabase/supabase-js"
+  → Run: npm install
+
+"Invalid API key" or blank leaderboard
+  → Check your SUPABASE_URL and SUPABASE_KEY in src/index.js
+  → Make sure you used the "anon public" key, not the "service_role" key
+
+Leaderboard not updating in real time
+  → Check Supabase dashboard → Database → Replication
+  → Make sure both tables have replication enabled
+
+Want to change the admin password?
+  → Edit line 5 of src/index.js, redeploy to Vercel
+  → On Vercel: push a commit to GitHub and it auto-redeploys
+
+Want a custom domain (e.g. accenture-wc2026.com)?
+  → Vercel dashboard → your project → Settings → Domains
+  → Add your domain (free SSL included)
